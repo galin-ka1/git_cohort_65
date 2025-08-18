@@ -1,0 +1,6 @@
+docker volume create mongodb_volume
+
+docker run --name mongodb -v mongodb_volume:/data/db -p 27017:27017 -e MONGO_INITDB_ROOT_USERNAME=galinka -e MONGO_INITDB_ROOT_PASSWORD=1234 -d mongo:8.0.5
+
+docker exec -it mongodb mongosh -u galinka -p
+

@@ -1,0 +1,27 @@
+INSERT INTO suppliers VALUE (501, 'ABC Traders', '88881111'), (502, 'XYZ Company', '88882222'), (503, 'QQ Corp', '88883333');
+
+ALTER TABLE products ADD COLUMN supplierID INT UNSIGNED NOT NULL;
+
+UPDATE products SET supplierID = 501;
+
+ALTER TABLE products ADD FOREIGN KEY (supplierID) REFERENCES suppliers (supplierID);
+
+UPDATE products SET supplierID = 503 WHERE name = 'Caran d'Ache';
+
+CREATE TABLE products_suppliers (productID   INT UNSIGNED  NOT NULL,supplierID  INT UNSIGNED  NOT NULL, PRIMARY KEY (productID, supplierID),FOREIGN KEY (productID)  REFERENCES products  (productID), FOREIGN KEY (supplierID) REFERENCES suppliers (supplierID));
+
+INSERT INTO products_suppliers VALUES (1001, 501), (1002, 501), (1003, 501), (1004, 502), (1001, 503);
+
+SELECT * FROM products_suppliers ps JOIN products p ON ps.productID = p.productID JOIN suppliers s ON ps.supplierID = s.supplierID;
+
+SELECT p.*, s.* FROM products_suppliers ps JOIN products p ON ps.productID = p.productID JOIN suppliers s ON ps.supplierID = s.supplierID;
+
+SELECT p.*, ps.supplierID FROM products p LEFT JOIN products_suppliers ps ON p.productID = ps.productID;
+
+SELECT p.*, ps.supplierID FROM products p RIGHT JOIN products_suppliers ps ON p.productID = ps.productID;
+
+SELECT ps.productID,s.* FROM products_suppliers ps RIGHT JOIN suppliers s ON ps.supplierID = s.supplierID;
+
+SELECT ps.productID,s.* FROM suppliers s LEFT JOIN products_suppliers ps ON ps.supplierID = s.supplierID;
+
+SELECT s.name, s.phone, p.price FROM products_suppliers ps JOIN products p ON ps.productID = p.productID JOIN suppliers s ON ps.supplierID = s.supplierID WHERE p.productCode = 'MRK' ORDER BY p.price ASC;

@@ -1,0 +1,62 @@
+mysql> SELECT p.*, s.name FROM products_suppliers ps
+    -> JOIN products p ON ps.productID = p.productID
+    ->      JOIN suppliers s ON ps.supplierID = s.supplierID WHERE s.name ='ABC Traders';
++-----------+-------------+-----------+----------+-------+-------------+
+| productID | productCode | name      | quantity | price | name        |
++-----------+-------------+-----------+----------+-------+-------------+
+|      1001 | PEN         | Pen Red   |     5000 |  1.23 | ABC Traders |
+|      1002 | PEN         | Pen Blue  |     8000 |  1.25 | ABC Traders |
+|      1003 | PEN         | Pen Black |     2000 |  1.25 | ABC Traders |
++-----------+-------------+-----------+----------+-------+-------------+
+3 rows in set (0.04 sec)
+
+mysql> SELECT
+    ->     s.name,
+    ->     SUM(p.price * p.quantity) AS 'Total Cost'
+    -> FROM products_suppliers ps
+    -> JOIN products p ON ps.productID = p.productID
+    -> JOIN suppliers s ON ps.supplierID = s.supplierID
+    -> WHERE s.name IN ('XYZ Company', 'QQ Corp')
+    -> GROUP BY s.name;
++-------------+------------+
+| name        | Total Cost |
++-------------+------------+
+| XYZ Company |    4800.00 |
+| QQ Corp     |    6150.00 |
++-------------+------------+
+2 rows in set (0.04 sec)
+
+mysql> SELECT
+    ->     s.name,
+    ->     AVG(p.price)
+    -> FROM products_suppliers ps
+    -> JOIN products p ON ps.productID = p.productID
+    -> JOIN suppliers s ON ps.supplierID = s.supplierID
+    -> GROUP BY s.name;
++-------------+--------------+
+| name        | AVG(p.price) |
++-------------+--------------+
+| ABC Traders |     1.243333 |
+| XYZ Company |     0.480000 |
+| QQ Corp     |     1.230000 |
++-------------+--------------+
+3 rows in set (0.02 sec)
+
+mysql> SELECT s.name, s.phone, p.price FROM products_suppliers ps JOIN products p ON ps.productID = p.productID JOIN su
+ppliers s ON ps.supplierID = s.supplierID WHERE p.productCode = 'MRK' ORDER BY p.price ASC;
++---------+----------+-------+
+| name    | phone    | price |
++---------+----------+-------+
+| QQ Corp | 88883333 |  2.74 |
+| QQ Corp | 88883333 |  2.74 |
++---------+----------+-------+
+2 rows in set (0.00 sec)
+
+ mysql> SELECT s.name AS `Supplier Name`, s.phone AS `Supplier Phone`, COUNT(p.productCode) AS `Number Of Product Codes` FROM products_suppliers ps JOIN products p ON ps.productID = p.productID
+    -> JOIN suppliers s ON ps.supplierID = s.supplierID GROUP BY s.supplierID, s.name, s.phone ORDER BY `Number Of Product Codes`DESC LIMIT 1;
++---------------+----------------+-------------------------+
+| Supplier Name | Supplier Phone | Number Of Product Codes |
++---------------+----------------+-------------------------+
+| ABC Traders   | 88881111       |                       3 |
++---------------+----------------+-------------------------+
+1 row in set (0.01 sec)

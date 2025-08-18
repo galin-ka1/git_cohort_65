@@ -1,0 +1,36 @@
+Найти всех животных, имя которых начинается с одной из первых пяти букв алфавита
+
+cohort_65> db.pets.find({name: { $regex: /^[ABCDE]/i }}).sort({ name: 1 })
+[
+  {
+    _id: ObjectId('68908a849c77402d186b1411'),
+    name: 'Ace',
+    type: 'Dog',
+    age: 5
+  },
+  {
+    _id: ObjectId('68908b319c77402d186b1413'),
+    name: 'Boris',
+    type: 'Cat',
+    age: 3,
+    breed: 'Siam'
+  }
+]
+
+
+Найти третье и четвертое животное, считая по возрасту
+cohort_65> db.pets.find().sort({ age: 1 }).skip(2).limit(2)
+[
+  {
+    _id: ObjectId('68908a849c77402d186b1411'),
+    name: 'Ace',
+    type: 'Dog',
+    age: 5
+  },
+  {
+    _id: ObjectId('68908a849c77402d186b140f'),
+    name: 'Tom',
+    type: 'Cat',
+    age: 85
+  }
+]

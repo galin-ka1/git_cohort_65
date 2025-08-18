@@ -1,0 +1,114 @@
+INSERT INTO products (productCode, name, quantity, price) VALUES
+         ('PEC', 'Pencil 2B', 10000, 0.48),
+         ('PEC', 'Pencil 2H', 8000, 0.49);
+		 
+INSERT INTO products (productCode, name) VALUES ('PEC', 'Pencil HB');
+INSERT INTO products VALUES
+         (1004,'PEC', 'Pencil 2B', 10000, 0.48),
+         (1005,'PEC', 'Pencil 2H', 8000, 0.49);
+		 
+SELECT productCode, price, quantity FROM products;
+SELECT productID, name, productCode AS ID,nameOfProduct,code,price FROM products;
+SELECT * FROM products WHERE price > 1;
+SELECT * FROM products WHERE quantity <=2000;
+mysql> SELECT * FROM products WHERE quantity =8000 AND quantity=2000;
+SELECT * FROM products WHERE quantity =8000 OR quantity=2000;
+SELECT * FROM products WHERE quantity > = 2000 AND quantity <10000;
+
+SELECT * FROM products WHERE productCode > "P";
+ SELECT * FROM products WHERE name LIKE '%Red';
+ SELECT * FROM products WHERE name LIKE 'Pen %';
+ SELECT * FROM products WHERE name LIKE '%en%';
+ INSERT INTO products VALUES 
+ (1006, "MRK", "Marker Red", 2000, 2.49),
+ (1007, "MRK", "Marker Blue", 3000, 2.49);
+ SELECT * FROM products WHERE name NOT LIKE '%Red';
+ 
+ UPDATE products SET quantity=quantity+1000 WHERE productCode="MRK";
+ UPDATE products SET price=price*1.1;
+ 
+ SELECT * FROM products WHERE quantity >= 5000 AND name LIKE "Pen %";
+ 
+ SELECT productCode,name,quantity,price FROM products WHERE name NOT LIKE "Pen %";
+ 
+  SELECT name,quantity FROM products WHERE productCode= "Pec";
+
+SELECT name FROM products WHERE quantity >9000;
+
+SELECT name,productCode, price FROM products WHERE price < 2.0;
+SELECT name,quantity, price FROM products WHERE productCode= "Pen";
+SELECT name FROM products WHERE name LIKE "%2%" AND quantity >9000;
+
+SELECT name,price FROM products WHERE quantity > 4000 AND quantity <9000 ORDER BY name;
+
+SELECT * FROM products WHERE price = 0.53 OR price = 0.54 OR price = 1.38;
+SELECT productCode FROM products;
+SELECT DISTINCT productCode FROM products;
+SELECT DISTINCT productCode, productID FROM products;
+SELECT COUNT(*) FROM products;
+SELECT COUNT(DISTINCT productCode) FROM products;
+SELECT MAX(price), MIN(price), AVG(price), SUM(quantity) FROM products;
+SELECT MAX(price) AS`Max price`, MIN(price) AS `Min price`, AVG(price) AS `Average price`, SUM(quantity) AS `Total quantity` FROM products;
+SELECT MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity` FROM products;
+SELECT MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity`, SUM(quantity*price) AS `Total cost` FROM products;
+INSERT INTO products VALUES(1008, 'PEN','Caran d\'Ache', 1, 500);
+SELECT MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity`, SUM(quantity*price) AS `Total cost` FROM products GROUP BY productCode;
+SELECT productCode AS Code, MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity`, SUM(quantity*price) AS `Total cost` FROM products GROUP BY productCode;
+SELECT productCode FROM products GROUP BY productCode;
+
+SELECT productCode AS Code, MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity`, SUM(quantity*price) AS `Total cost` FROM products WHERE price <100 GROUP BY productCode;
+
+SELECT productCode AS Code, MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity`, SUM(quantity*price) AS `Total cost` FROM products WHERE price <100 GROUP BY productCode WITH ROLLUP;
+
+SELECT productCode AS Code, MAX(price) AS`Max price`, MIN(price) AS `Min price`, CAST(AVG(price) AS DECIMAL(7,2)) AS `Average price` , SUM(quantity) AS `Total quantity`, SUM(quantity*price) AS `Total cost` FROM products WHERE price <100 GROUP BY productCode HAVING `Total cost` >10000;
+CREATE TABLE IF NOT EXISTS Employees(
+employee_id INT PRIMARY KEY,
+first_name VARCHAR(50),
+last_name VARCHAR(50),
+email VARCHAR(100),
+phone_number VARCHAR(20),
+hire_date DATE,
+job_title VARCHAR(50),
+salary DECIMAL(10, 2),
+manager_id INT, 
+department_id INT);
+INSERT INTO Employees VALUES(1, 'John', 'Smith', 'john.smith@example.com', '123-456-7890', '2018-01-15', 'Software Engineer', 6000.00, 3, 1),
+ (2, 'Jane', 'Doe', 'jane.doe@example.com', '987-654-3210', '2019-03-22', 'Project Manager', 7500.00, 3, 2),
+ (3, 'Emily', 'Jones', 'emily.jones@example.com', '555-555-5555', '2017-05-30', 'Director', 12000.00, NULL, 1),
+ (4, 'Michael', 'Brown', 'michael.brown@example.com', '111-222-3333', '2020-07-19', 'Business Analyst', 5500.00, 2, 3),
+ (5, 'Chris', 'Davis', 'chris.davis@example.com', '444-333-2222', '2016-11-10', 'Data Scientist', 7000.00, 2, 1),
+ (6, 'Patricia', 'Garcia', 'patricia.garcia@example.com', '333-444-5555', '2019-09-05', 'HR Specialist', 4800.00, 3, 2),
+ (7, 'Robert', 'Wilson', 'robert.wilson@example.com', '666-777-8888', '2021-04-25', 'Software Engineer', 6500.00, 1, 1),
+ (8, 'Linda', 'Martinez', 'linda.martinez@example.com', '999-000-1111', '2018-06-13', 'Software Engineer', 6200.00, 1, 3),
+ (9, 'Daniel', 'Taylor', 'daniel.taylor@example.com', '222-333-4444', '2015-08-30', 'Project Manager', 7800.00, 2, 3),
+ (10, 'Sophia', 'Anderson', 'sophia.anderson@example.com', '555-666-7777', '2020-02-18', 'Director', 12500.00, NULL, 2);
+ 
+SELECT name,MAX (price), quantity FROM products;
+
+
+SELECT name, price, quantity FROM products ORDER BY price DESC LIMIT 3;
+SELECT CONCAT(productCode, ' - ', name) AS "Product Description",price AS "Item Price", quantity AS "Quantity", price * quantity AS "Cost" FROM products ORDER BY "Cost" DESC;
+SELECT CONCAT(productCode, ' - ', name) AS `Product Description`,price AS `Item Price`, quantity AS `Quantity`, price * quantity AS `Cost` FROM products ORDER BY quantity*price ASC;
+
+SELECT p.*, s.name FROM products_suppliers ps
+JOIN products p ON ps.productID = p.productID
+     JOIN suppliers s ON ps.supplierID = s.supplierID WHERE s.name ='ABC Traders';
+	 
+SELECT p.price*p.quantity AS Cost, SUM(p.Cost) AS 'Total Cost', s.name FROM products_suppliers ps
+JOIN products p ON ps.productID = p.productID
+     JOIN suppliers s ON ps.supplierID = s.supplierID WHERE s.name ='XYZ Company' OR s.name ='QQ Corp';
+	 
+SELECT s.name, AVG(p.price) FROM products_suppliers ps JOIN products p ON ps.productID = p.productID
+JOIN suppliers s ON ps.supplierID = s.supplierID GROUP BY s.name;
+
+SELECT MIN(p.price), s.* FROM products_suppliers ps JOIN products p ON ps.productID = p.productID
+JOIN suppliers s ON ps.supplierID = s.supplierID WHERE s.name = 'MRK';
+
+SELECT s.name, s.phone, p.price FROM products_suppliers ps JOIN products p ON ps.productID = p.productID
+JOIN suppliers s ON ps.supplierID = s.supplierID WHERE p.productCode = 'MRK' ORDER BY p.price ASC;
+
+SELECT s.name AS `Supplier Name`, s.phone AS `Supplier Phone`, COUNT(p.productCode) AS `Number Of Product Codes` FROM products_suppliers ps JOIN products p ON ps.productID = p.productID
+JOIN suppliers s ON ps.supplierID = s.supplierID GROUP BY s.supplierID, s.name, s.phone ORDER BY `Number Of Product Codes`DESC LIMIT 1;
+
+Показать информацию о поставщике, который поставляет максимальное количество продукции по productCode:
+     `Number Of Product Codes`
