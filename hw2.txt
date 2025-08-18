@@ -32,3 +32,5 @@ mysql> SELECT name
 | Friday |
 +--------+
 3 rows in set (0.07 sec)
+
+
